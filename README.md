@@ -12,7 +12,6 @@ The project was built as a sample deliverable for applied policy research work �
 - Public data sourcing and API automation
 - Data validation and cross-checking
 - Technical communication for non-specialist audiences
-- Understanding of economic modeling data requirements
 
 ---
 
@@ -117,74 +116,8 @@ This dataset provides the **employment module baseline** for an IMPLAN economic 
 
 For a university-specific impact study (e.g., SCSU's contribution to the St. Cloud economy), institutional expenditure data — payroll, operational spending by category, and local purchase percentages — would also be required to construct the direct effect shocks.
 
----
-
-## Repository Structure
-
-```
-.
-├── README.md                 # This file
-├── bls_laus_pull.py          # Automated data pull script
-└── st_cloud_msa_laus.csv     # Clean output dataset
-```
-
-## Usage
-
-### Requirements
-
-```bash
-pip install requests pandas
-```
-
-### Run the pipeline
-
-```bash
-export BLS_API_KEY="your_key_here"
-python bls_laus_pull.py
-```
-
-The script will:
-1. Pull all four LAUS series for the St. Cloud MSA via BLS API v2
-2. Verify each series ID using the `catalog` parameter
-3. Handle missing values (e.g., Oct 2025 federal shutdown gap)
-4. Drop annual average rows (M13)
-5. Reshape from long to wide format
-6. Save to `st_cloud_msa_laus.csv`
-
-### Scheduling (Linux / systemd)
-
-For production deployment, the script can be run as a scheduled service:
-
-```ini
-# /etc/systemd/system/bls-laus-pull.timer
-[Unit]
-Description=Pull BLS LAUS data monthly
-
-[Timer]
-OnCalendar=Fri *-*-15..21 09:00:00
-Persistent=true
-
-[Install]
-WantedBy=timers.target
-```
-
-BLS typically releases LAUS updates around the third week of each month.
-
----
-
 ## Data Validation
 
 - **Source cross-check:** Values validated against official BLS xlsx download (SeriesReport tool).
 - **Internal consistency:** `Unemployment / Labor Force` recalculated and matched reported rate within rounding tolerance.
 - **Missing data:** October 2025 flagged as unavailable; M13 annual averages excluded.
-
----
-
-## License
-
-Data: Public domain (U.S. federal government).  
-Code: MIT License.
-
----
-
-*Built July 2026 for CPRCE / St. Cloud State University Applied Economics program.*

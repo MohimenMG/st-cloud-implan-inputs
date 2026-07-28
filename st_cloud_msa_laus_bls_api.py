@@ -4,11 +4,6 @@ BLS LAUS Data Pull — St. Cloud MSA
 Pulls Local Area Unemployment Statistics for the St. Cloud, MN MSA
 via BLS Public Data API v2.
 
-IMPORTANT: Series IDs were verified using the API's `catalog` parameter.
-Published BLS documentation (bls.gov/help/hlpforma.htm) lists outdated
-mappings for LAUS series. The mapping below reflects the actual API
-responses confirmed by catalog inspection.
-
 Verified mapping (July 2026):
   LAUMT274106000000003 = Unemployment Rate
   LAUMT274106000000004 = Unemployment
@@ -23,17 +18,24 @@ Seasonality: Not seasonally adjusted
 
 import requests
 import pandas as pd
+import os
+from dotenv import load_dotenv
 
 # ------------------------------------------------------------------
 # CONFIGURATION
 # ------------------------------------------------------------------
 # Register for a free BLS API key at:
 # https://data.bls.gov/registrationEngine/
-BLS_API_KEY = "b796fb48b5e047cca227d0e6d7b1b617"
+
+# Load key-value pairs from the .env file into the system environment
+load_dotenv()
+
+
+BLS_API_KEY = os.getenv("BLS_API_KEY")
 
 BASE_URL = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 
-# Series IDs verified by API catalog (NOT from published documentation)
+# Series IDs verified by API catalog
 SERIES_IDS = {
     "LAUMT274106000000003": "Unemployment Rate",
     "LAUMT274106000000004": "Unemployment",
